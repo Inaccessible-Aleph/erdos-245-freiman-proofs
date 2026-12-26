@@ -33,7 +33,7 @@ sources:
     id: "https://doi.org/10.2307/1968807"
     type: "paper"
     location: "Theorem 1"
-    relationship: "builds-on"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
       Establishes Mann's α + β density theorem, whose finite +1 form yields the factor 2 bound
@@ -44,7 +44,7 @@ sources:
     id: "https://doi.org/10.1112/jlms/s1-20.1.8"
     type: "paper"
     location: "e-transform"
-    relationship: "builds-on"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
       Introduces the e-transform used here in finite inductive form to prove Mann's theorem
