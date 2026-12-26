@@ -1,0 +1,18 @@
+name = "erdos_245_freiman_proofs"
+version = "0.1.0"
+defaultTargets = ["Erdos245FreimanProofs"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Erdos245FreimanProofs"
+srcDir = "."
+globs = ["Erdos245FreimanProofs.+"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"

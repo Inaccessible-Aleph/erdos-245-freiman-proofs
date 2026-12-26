@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Erdos245FreimanProofs.Two.Challenge",
+  "solution_module": "Erdos245FreimanProofs.Two.Solution",
+  "theorem_names": [
+    "Erdos245.erdos_245.variants.two"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

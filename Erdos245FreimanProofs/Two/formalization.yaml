@@ -1,0 +1,125 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 245: sumset lower bound 2 for zero-density sets"
+  description: >-
+    Proves `Erdos245.erdos_245.variants.two`: for any infinite set A ⊆ ℕ with
+    |A ∩ {1, ..., N}| = o(N), the upper limit of |(A + A) ∩ {1, ..., N}| / |A ∩ {1, ..., N}|
+    as N → ∞ is at least 2. The proof establishes the exact finite +1 form of Mann's theorem
+    (Mann 1942; Dyson 1945) via Dyson's e-transform with minimal active shift e ∈ A, shifts
+    A \ {0} by its minimum element a₀ ≥ 1 to obtain 0 ∈ B, and evaluates Mann's finite bound
+    along arbitrarily large record-minimum indices of (2|B ∩ [0, m]| - 1) / (m + 1).
+  authors:
+    - "Inaccessible-Aleph"
+  responsible_maintainers:
+    - "Inaccessible-Aleph"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Erdős Problem 245"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/245"
+    type: "web discussion"
+    location: "Problem 245"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Catalogs Erdős Problem 245 on the limsup ratio of |(A + A) ∩ [1, N]| / |A ∩ [1, N]|
+      for infinite sets A ⊆ ℕ of asymptotic density zero.
+  - title: "A proof of the fundamental theorem on the density of sums of sets of positive integers"
+    authors:
+      - "Henry B. Mann"
+    id: "https://doi.org/10.2307/1968807"
+    type: "paper"
+    location: "Theorem 1"
+    relationship: "builds-on"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes Mann's α + β density theorem, whose finite +1 form yields the factor 2 bound
+      along record-minimum indices.
+  - title: "A theorem on the densities of sets of integers"
+    authors:
+      - "Freeman J. Dyson"
+    id: "https://doi.org/10.1112/jlms/s1-20.1.8"
+    type: "paper"
+    location: "e-transform"
+    relationship: "builds-on"
+    author_endorsement: "not-contacted"
+    note: >-
+      Introduces the e-transform used here in finite inductive form to prove Mann's theorem
+      without requiring 1 ∈ A.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/245.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/245.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies `Erdos245.erdos_245.variants.two` verbatim from this file at commit e1528c85.
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B13"
+    - "11B05"
+
+status:
+  scope: >-
+    Proves `Erdos245.erdos_245.variants.two` unconditionally with zero sorries and standard
+    axioms only (`propext`, `Classical.choice`, `Quot.sound`), using a self-contained proof of
+    the finite +1 form of Mann's theorem via Dyson's e-transform.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos245.erdos_245.variants.two"
+      file: "Erdos245FreimanProofs/Two/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "Erdos245FreimanProofs/Two/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity"
+      tool_setup: >-
+        Architecture, dependency decomposition, Mathlib API verification, Lean 4 formalization,
+        and red-team audit conducted with Antigravity under strict Lean 4 compiler verification,
+        directed and reviewed by Inaccessible-Aleph.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material. The underlying finite density inequality is due to Mann (1942)
+    and Dyson (1945).
+
+fidelity:
+  divergences: >-
+    Proves the upstream variant `Erdos245.erdos_245.variants.two` verbatim with zero custom
+    definitions in the statement signature.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Verified with Lean v4.36.0 (`-Dwarn.sorry=true -DwarningAsError=true`) and `#print axioms`.
+    No independent human peer review is claimed.
+
+alignment:
+  namespace: "Erdos245"
+  statements:
+    - source: >-
+        Erdős Problem 245 (lower bound 2 for zero-density sets).
+      lean: "Erdos245.erdos_245.variants.two"
+      module: "Erdos245FreimanProofs.Two.Solution"
+      status: "proved"
